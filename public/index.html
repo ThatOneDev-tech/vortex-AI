@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090b12" />
+    <title>Vortex AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css?v=20261209-1" />
+  </head>
+  <body>
+    <section class="account-screen" id="accountScreen" hidden aria-labelledby="accountTitle">
+      <div class="account-card">
+        <div class="brand account-brand">
+          <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+          <span>Vortex AI</span>
+        </div>
+        <p class="eyebrow">YOUR THINKING PARTNER</p>
+        <h1 id="accountTitle">A little more momentum.</h1>
+        <p class="account-intro" id="accountIntro">Sign in or create your account to start thinking, creating, and building with Vortex.</p>
+        <div class="auth-tabs" id="authTabs" role="tablist" aria-label="Account options">
+          <button type="button" class="auth-tab active" id="signinTab" role="tab" aria-selected="true">Sign in</button>
+          <button type="button" class="auth-tab" id="signupTab" role="tab" aria-selected="false">Create account</button>
+        </div>
+        <form class="account-form" id="accountForm">
+          <label for="accountEmail" id="accountEmailLabel">Email</label>
+          <input id="accountEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="254" />
+          <label for="accountPassword" id="accountPasswordLabel">Password</label>
+          <input id="accountPassword" name="password" type="password" autocomplete="current-password" placeholder="At least 10 characters" required minlength="10" maxlength="128" />
+          <button class="text-button" id="forgotPasswordButton" type="button">Forgot password?</button>
+          <label class="owner-code-label" id="ownerCodeLabel" for="ownerSetupCode" hidden>Owner setup code <span>(only for the owner account)</span></label>
+          <input class="owner-code-input" id="ownerSetupCode" type="password" autocomplete="off" placeholder="Your private server setup code" hidden />
+          <p class="account-message" id="accountMessage" role="status" hidden></p>
+          <p class="form-error" id="accountError" role="alert" hidden></p>
+          <button class="primary-button" id="accountSubmit" type="submit">Sign in <span>→</span></button>
+          <button class="text-button" id="backToSignIn" type="button" hidden>Back to sign in</button>
+        </form>
+        <p class="account-footnote" id="accountFootnote">Your account is private. Your password is securely hashed before it is stored.</p>
+      </div>
+    </section>
+
+    <div class="app-shell" id="appShell" hidden>
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <span>Vortex AI</span>
+        </div>
+
+        <button class="new-chat" id="newChat" type="button">
+          <span class="plus">+</span>
+          <span>New chat</span>
+          <kbd>⌘ K</kbd>
+        </button>
+
+        <nav class="history" aria-label="Conversation history">
+          <p class="history-label">Today</p>
+          <button class="history-item active" type="button">
+            <span class="history-icon">✦</span>
+            <span class="history-name">Untitled conversation</span>
+            <span class="history-menu">···</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="usage">
+            <div class="usage-head"><span id="usageLabel">Daily usage</span><span id="usageCount">0 / 25</span></div>
+            <div class="usage-track"><div id="usageBar"></div></div>
+          </div>
+          <button class="profile" type="button" id="profileButton" aria-label="Open account and plans">
+            <span class="avatar">V</span>
+            <span class="profile-copy"><strong id="profileEmail">Personal workspace</strong><small id="profilePlan">Free plan</small></span>
+            <span class="chevron">⌄</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <button class="icon-button menu-button" id="menuButton" type="button" aria-label="Toggle menu">☰</button>
+          <div class="model-select" id="modelSelect">
+            <span class="status-dot"></span>
+            <span id="modelName">Vortex 1</span>
+            <span class="mode-label" id="modeLabel">DEMO</span>
+          </div>
+          <div class="top-actions">
+            <button class="icon-button" type="button" aria-label="Share conversation" title="Share">↗</button>
+            <button class="icon-button" type="button" aria-label="More options" title="More">···</button>
+          </div>
+        </header>
+
+        <section class="chat" id="chat">
+          <div class="welcome" id="welcome">
+            <div class="orb" aria-hidden="true">
+              <div class="orb-core"></div>
+              <div class="orb-ring ring-one"></div>
+              <div class="orb-ring ring-two"></div>
+            </div>
+            <p class="eyebrow">VORTEX AI</p>
+            <h1>How can I help you?</h1>
+            <p class="welcome-subtitle">Think, create, and build with a clear mind.</p>
+
+            <div class="suggestions">
+              <button type="button" data-prompt="Help me plan a new project">
+                <span class="suggestion-icon">◫</span>
+                <span><strong>Plan a project</strong><small>Turn an idea into clear next steps</small></span>
+              </button>
+              <button type="button" data-prompt="Brainstorm five original app ideas">
+                <span class="suggestion-icon">✦</span>
+                <span><strong>Explore ideas</strong><small>Brainstorm something original</small></span>
+              </button>
+              <button type="button" data-prompt="Help me write a concise professional email">
+                <span class="suggestion-icon">✎</span>
+                <span><strong>Write with clarity</strong><small>Craft a polished message</small></span>
+              </button>
+            </div>
+          </div>
+          <div class="messages" id="messages" aria-live="polite"></div>
+        </section>
+
+        <div class="composer-wrap">
+          <form class="composer" id="composer">
+            <textarea id="prompt" rows="1" placeholder="Ask Vortex anything..." aria-label="Message"></textarea>
+            <div class="composer-actions">
+              <div class="tools">
+                <button class="tool-button" type="button" title="Attach file" aria-label="Attach file">+</button>
+                <button class="tool-button globe" type="button" title="Web search" aria-label="Web search">◎</button>
+              </div>
+              <button class="send-button" id="sendButton" type="submit" aria-label="Send message">
+                <span>↑</span>
+              </button>
+            </div>
+          </form>
+          <p class="disclaimer">Vortex AI can make mistakes. Check important information.</p>
+        </div>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="onboardingModal" hidden>
+      <section class="modal onboarding-modal" role="dialog" aria-modal="true" aria-labelledby="onboardingTitle">
+        <div class="modal-orb">✦</div>
+        <p class="eyebrow">LET’S MAKE THIS YOURS</p>
+        <h2 id="onboardingTitle">What will you use Vortex for?</h2>
+        <p class="modal-description">We’ll tailor suggestions and answers to what matters to you.</p>
+        <div class="use-case-options" id="useCaseOptions">
+          <button type="button" data-use-case="Building software and coding">⌘ <span>Building & coding</span></button>
+          <button type="button" data-use-case="Learning, research, and understanding new topics">◉ <span>Learning & research</span></button>
+          <button type="button" data-use-case="Writing, editing, and communication">✎ <span>Writing & communication</span></button>
+          <button type="button" data-use-case="Business, work, and productivity">↗ <span>Work & productivity</span></button>
+          <button type="button" data-use-case="Creative ideas and brainstorming">✧ <span>Creativity & ideas</span></button>
+        </div>
+        <label class="detail-label" for="useCaseDetails">Anything else you’d like Vortex to know? <span>Optional</span></label>
+        <textarea id="useCaseDetails" rows="2" maxlength="300" placeholder="Your goals, interests, or preferred style..."></textarea>
+        <p class="form-error" id="onboardingError" role="alert" hidden></p>
+        <button class="primary-button" id="onboardingSubmit" type="button" disabled>Get started <span>→</span></button>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" id="plansModal" hidden>
+      <section class="modal plans-modal" role="dialog" aria-modal="true" aria-labelledby="plansTitle">
+        <button class="modal-close" id="closePlans" type="button" aria-label="Close">×</button>
+        <p class="eyebrow">VORTEX PLANS</p>
+        <h2 id="plansTitle">Choose your momentum.</h2>
+        <p class="modal-description" id="plansDescription">Pick a plan that fits the way you work. Cancel any time.</p>
+        <div class="plan-grid">
+          <article class="plan-card" id="proPlanCard">
+            <div class="plan-name">Pro</div>
+            <p class="plan-price"><strong>$10</strong><span>/ month</span></p>
+            <p class="plan-summary">More room for everyday projects.</p>
+            <ul><li>1,000 messages each day</li><li>Keep conversations going</li><li>Cancel any time</li></ul>
+            <button type="button" class="plan-button" data-plan="pro">Get Pro <span>→</span></button>
+          </article>
+          <article class="plan-card featured" id="proMaxPlanCard">
+            <span class="popular-label">MORE MOMENTUM</span>
+            <div class="plan-name">Pro Max</div>
+            <p class="plan-price"><strong>$20</strong><span>/ month</span></p>
+            <p class="plan-summary">For your biggest ideas and busiest days.</p>
+            <ul><li>5,000 messages each day</li><li>Keep conversations going</li><li>Cancel any time</li></ul>
+            <button type="button" class="plan-button" data-plan="pro_max">Get Pro Max <span>→</span></button>
+          </article>
+        </div>
+        <div class="owner-benefit" id="ownerBenefit" hidden><span>✦</span><p><strong>You have the full Vortex experience.</strong><br />Owner account · unlimited messages · all features included</p></div>
+        <button class="manage-billing-button" id="manageBilling" type="button" hidden>Manage subscription ↗</button>
+        <p class="billing-error" id="billingError" role="alert" hidden></p>
+        <p class="billing-note">Secure checkout powered by Stripe. A live subscription requires Stripe configuration.</p>
+        <button class="logout-button" id="logoutButton" type="button">Sign out</button>
+      </section>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
